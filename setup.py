@@ -1,12 +1,10 @@
-# ==========================================
-# FILE: setup.py (MAC OPTIMIZED VERSION)
-# ==========================================
+
 from setuptools import setup, Extension
 import pybind11
 import numpy as np
 import os
 
-# Check if it's an Apple Silicon Mac (/opt/homebrew) or Intel Mac (/usr/local)
+
 eigen_path = "/opt/homebrew/include/eigen3" if os.path.exists("/opt/homebrew/include/eigen3") else "/usr/local/include/eigen3"
 
 ext_modules = [
@@ -16,7 +14,7 @@ ext_modules = [
         include_dirs=[
             pybind11.get_include(),
             np.get_include(),
-            eigen_path,  # Uses the correct macOS Homebrew path automatically!
+            eigen_path,  
             "/opt/homebrew/include",
             "/usr/local/include"
         ],
