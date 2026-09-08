@@ -1,7 +1,7 @@
 import cv2
 import mediapipe as mp
 import numpy as np
-import st_kinematics_cpp as st_cpp
+import st_kinematics as st_cpp
 
 
 class KinematicFitPipeline:

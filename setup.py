@@ -1,30 +1,21 @@
-
 from setuptools import setup, Extension
 import pybind11
-import numpy as np
-import os
-
-
-eigen_path = "/opt/homebrew/include/eigen3" if os.path.exists("/opt/homebrew/include/eigen3") else "/usr/local/include/eigen3"
 
 ext_modules = [
     Extension(
-        name="st_kinematics_cpp",
-        sources=["advanced_math_core.cpp"],
+        "st_kinematics_cpp",
+        ["st_kinematics.cpp"],
         include_dirs=[
             pybind11.get_include(),
-            np.get_include(),
-            eigen_path,  
-            "/opt/homebrew/include",
-            "/usr/local/include"
+            "/opt/homebrew/include/eigen3"  # M3 Apple Silicon Homebrew path
         ],
-        language='c++',
-        extra_compile_args=["-std=c++17", "-O3"]
-    ),
+        language="c++",
+        extra_compile_args=["-std=c++17", "-O3", "-arch", "arm64"],
+        extra_link_args=["-arch", "arm64"],
+    )
 ]
 
 setup(
     name="st_kinematics_cpp",
-    version="1.0.0",
     ext_modules=ext_modules,
 )
